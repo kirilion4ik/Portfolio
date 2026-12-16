@@ -59,9 +59,45 @@ async function requireAdmin(request, env) {
 const cookie = (request, value, age) =>
   `portfolio_admin=${value}; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=${age}${new URL(request.url).protocol === 'https:' ? '; Secure' : ''}`
 
+// ---------- Telegram: a bot writes to the owner about every new request
+
+const setting = async (db, key) => (await db.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first())?.value
+const keep = (db, key, value) => value === null
+  ? db.prepare('DELETE FROM settings WHERE key = ?').bind(key).run()
+  : db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').bind(key, String(value)).run()
+async function telegram(env, method, params = {}) {
+  const r = await fetch(`${env.TELEGRAM_API || 'https://api.telegram.org'}/bot${env.TELEGRAM_TOKEN}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(params), signal: AbortSignal.timeout(8000) })
+  const data = await r.json()
+  // The address holds the token, so only Telegram's own words go to the log.
+  if (!data.ok) throw new Error(`telegram ${method}: ${data.description}`)
+  return data.result
+}
+// The owner proves to the bot who they are with a code that only the admin page shows.
+const startCode = async (env) => (await sign('telegram', env.ADMIN_PASSWORD)).slice(0, 16)
+async function telegramState(env) {
+  if (!env.TELEGRAM_TOKEN) return { state: 'no_token' }
+  if (await setting(env.DB, 'telegram_chat')) return { state: 'on', failed: !!(await setting(env.DB, 'telegram_failed')) }
+  try {
+    return { state: 'waiting', link: `https://t.me/${(await telegram(env, 'getMe')).username}?start=${await startCode(env)}` }
+  } catch {
+    return { state: 'broken' }
+  }
+}
+async function notify(env, text) {
+  const chat = env.TELEGRAM_TOKEN && (await setting(env.DB, 'telegram_chat'))
+  if (!chat) return
+  try {
+    await telegram(env, 'sendMessage', { chat_id: chat, text })
+    await keep(env.DB, 'telegram_failed', null)
+  } catch (e) {
+    console.error(e.message)
+    await keep(env.DB, 'telegram_failed', 1)
+  }
+}
+
 // ---------- routes
 
-async function createRequest(request, env) {
+async function createRequest(request, env, ctx) {
   const b = await body(request)
   const fields = {}
   const [business, name, contact, message] = [text(b.business, 60), text(b.name, 80), text(b.contact, 120), text(b.message, 2000)]
@@ -74,13 +110,15 @@ async function createRequest(request, env) {
   if (Object.keys(fields).length) throw new HttpError(422, 'invalid', fields)
   await limit(env.DB, `request:${ip(request)}`, 5, 3600)
   await env.DB.prepare('INSERT INTO requests (business, style, name, contact, message) VALUES (?, ?, ?, ?, ?)').bind(business, b.style, name, contact, message).run()
+  // The request is already saved: a silent Telegram must not break the form.
+  ctx.waitUntil(notify(env, [`Нове звернення: ${business}`, `Ім’я: ${name}`, `Контакт: ${contact}`, `Стиль: ${b.style}`, message && `\n${message}`].filter(Boolean).join('\n')))
   return json({ ok: true }, 201)
 }
 
-async function route(request, env, method, path) {
+async function route(request, env, ctx, method, path) {
   const db = env.DB
   let m
-  if (method === 'POST' && path === '/requests') return createRequest(request, env)
+  if (method === 'POST' && path === '/requests') return createRequest(request, env, ctx)
 
   if (path === '/admin/login' && method === 'POST') {
     if (!env.ADMIN_PASSWORD) throw new HttpError(503, 'admin_not_configured')
@@ -93,7 +131,23 @@ async function route(request, env, method, path) {
   if (path.startsWith('/admin/')) {
     await requireAdmin(request, env)
     if (path === '/admin/logout' && method === 'POST') return json({ ok: true }, 200, { 'set-cookie': cookie(request, '', 0) })
-    if (path === '/admin/board' && method === 'GET') return json({ requests: (await db.prepare('SELECT * FROM requests ORDER BY id DESC LIMIT 300').all()).results })
+    if (path === '/admin/board' && method === 'GET') return json({ requests: (await db.prepare('SELECT * FROM requests ORDER BY id DESC LIMIT 300').all()).results, telegram: await telegramState(env) })
+    if (path === '/admin/telegram' && env.TELEGRAM_TOKEN) {
+      if (method === 'POST') {
+        await body(request)
+        const code = await startCode(env)
+        const start = (await telegram(env, 'getUpdates')).findLast((u) => u.message?.chat.type === 'private' && u.message.text === `/start ${code}`)
+        if (!start) throw new HttpError(409, 'no_start')
+        await telegram(env, 'sendMessage', { chat_id: start.message.chat.id, text: 'Готово. Нові звернення з сайту приходитимуть сюди.' })
+        await keep(db, 'telegram_chat', start.message.chat.id)
+        await keep(db, 'telegram_failed', null)
+        return json(await telegramState(env))
+      }
+      if (method === 'DELETE') {
+        await keep(db, 'telegram_chat', null)
+        return json(await telegramState(env))
+      }
+    }
     if ((m = path.match(/^\/admin\/requests\/(\d+)$/))) {
       let r
       if (method === 'PATCH') {
@@ -114,12 +168,12 @@ const prepare = (db) => (ready ||= db.batch(schema.replace(/--.*$/gm, '').split(
   .catch((e) => { ready = null; throw e }))
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
     try {
       await prepare(env.DB)
-      return await route(request, env, request.method, url.pathname.slice(4))
+      return await route(request, env, ctx, request.method, url.pathname.slice(4))
     } catch (e) {
       if (e instanceof HttpError) return json(e.body, e.status)
       console.error(e)

@@ -1,4 +1,4 @@
-# kirilion4ik, portfolio
+# Kirilion, portfolio
 
 Five live websites shown in their own colours, typefaces and motion, and a request form with an inbox.
 
@@ -15,4 +15,5 @@ npm test
 - `src/works.js`: the works. The comment at the top lists what a new one needs
 - `public/works`: clips and screenshots recorded from the live sites
 - `worker/`: API and the database schema, created on the first request
+- Telegram: create a bot with @BotFather, run `npx wrangler secret put TELEGRAM_TOKEN` and paste its token, then follow the steps in the inbox
 - Inbox: `/uk/admin`, password in the `ADMIN_PASSWORD` secret

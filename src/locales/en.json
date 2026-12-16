@@ -1,12 +1,12 @@
 {
-  "brand": "kirilion4ik",
+  "brand": "Kirilion",
   "loading": "Loading…",
   "nav": { "menu": "Menu", "works": "Works", "write": "Get in touch", "language": "Language" },
   "motion": { "off": "Turn animations off", "on": "Turn animations on" },
   "seo": {
-    "home": "kirilion4ik · Websites for business",
-    "admin": "Requests · kirilion4ik",
-    "lost": "No such page · kirilion4ik",
+    "home": "Kirilion · Websites for business",
+    "admin": "Requests · Kirilion",
+    "lost": "No such page · Kirilion",
     "description": "Websites for restaurants, shops and studios: orders, bookings, admin. Five works you can open and try."
   },
   "hero": {
@@ -23,14 +23,6 @@
     "makiv": { "name": "Makiv tsvit", "text": "A flower shop. You choose a bouquet by colour, and the whole page is repainted to match the flower.", "made": "Catalogue, cart, delivery on a chosen day, an admin area for the florists." },
     "glianets": { "name": "Glianets", "text": "Car detailing. The car on the first screen is dirty, and you can wash it with a mouse or a finger.", "made": "Price by car class, booking a free time, an admin area for the workshop." },
     "proiavka": { "name": "Proiavka", "text": "A photo studio built like a darkroom. Pictures hang in red light and develop where the lamp shines.", "made": "Choice of shoots, booking a free hour, a booking page, an admin area for the studio." }
-  },
-  "can": {
-    "title": "What these sites already do",
-    "order": { "name": "Take orders", "text": "Cart, checkout, delivery. Orders show up in the admin area at once." },
-    "booking": { "name": "Book a time or a place", "text": "Clients see only what is free, and two people cannot take the same thing." },
-    "price": { "name": "Work out the price", "text": "Clients pick services themselves and see the total right away." },
-    "admin": { "name": "Run without a developer", "text": "The owner changes prices, timetable and statuses in the admin area." },
-    "langs": { "name": "Speak two languages", "text": "Ukrainian and English, switched on the spot." }
   },
   "write": {
     "title": "Try your name on. Type it in the form and pick the mood that suits you.",
@@ -62,6 +54,17 @@
     "empty": "No requests yet.",
     "status": "Status",
     "statuses": { "new": "New", "talking": "Talking", "closed": "Closed" },
+    "telegram": {
+      "title": "Telegram notifications",
+      "no_token": "Not on yet. Create a bot with @BotFather and save its token with the command from the README, then reload this page.",
+      "waiting": "The bot is ready. Open it, press Start and come back here.",
+      "on": "On: every new request comes to your Telegram.",
+      "failed": "Telegram did not accept the last notification. New requests are still saved here.",
+      "broken": "Telegram does not answer or the token is wrong.",
+      "open": "Open the bot",
+      "check": "I pressed Start",
+      "off": "Turn off"
+    },
     "remove": "Delete",
     "sure": "Delete for good",
     "keep": "Keep"
@@ -72,6 +75,7 @@
     "invalid": "Check the marked fields.",
     "too_many": "Too many attempts. Try a little later.",
     "wrong_password": "Wrong password.",
+    "no_start": "The bot has not seen your Start yet. Press Start in it and try again.",
     "not_found": "Nothing found."
   }
 }
