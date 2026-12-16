@@ -86,4 +86,5 @@ video { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; }
   .phone { width: 35%; right: 4%; bottom: -58%; border-width: 3px; border-radius: 12px; }
   .tell { grid-row: 3; gap: 0.9rem; }
 }
+@media (max-width: 860px) and (max-height: 720px) { .phone { width: 27%; bottom: -24%; } }
 </style>
