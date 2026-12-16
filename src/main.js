@@ -7,6 +7,7 @@ import '@fontsource-variable/ysabeau-office'
 import '@fontsource-variable/commissioner'
 import '@fontsource-variable/sofia-sans-extra-condensed'
 import '@fontsource-variable/geologica'
+import '@fontsource-variable/unbounded'
 import './styles.css'
 
 const children = [

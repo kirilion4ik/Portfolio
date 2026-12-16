@@ -10,8 +10,8 @@
     "description": "Websites for restaurants, shops and studios: orders, bookings, admin. Five works you can open and try."
   },
   "hero": {
-    "parts": ["I make", "websites", "that look", "nothing", "like each other"],
-    "text": "Every part of this line is set in the typeface of one of my works. All five are live, and you can order or book something in them.",
+    "parts": ["I make", "websites", "that look", "nothing", "like", "each other"],
+    "text": "Every part of this line is set in the typeface of one of my works. All six are live, and you can order or book something in them.",
     "button": "Talk about your website",
     "go": "Go to the work: {name}"
   },
@@ -22,7 +22,8 @@
     "plai": { "name": "Plai", "text": "Three cabins in a Carpathian forest. The page goes from morning fog to a night where only the windows glow.", "made": "Calendar of free dates, booking, cancelling by link, an admin area for the owner." },
     "makiv": { "name": "Makiv tsvit", "text": "A flower shop. You choose a bouquet by colour, and the whole page is repainted to match the flower.", "made": "Catalogue, cart, delivery on a chosen day, an admin area for the florists." },
     "glianets": { "name": "Glianets", "text": "Car detailing. The car on the first screen is dirty, and you can wash it with a mouse or a finger.", "made": "Price by car class, booking a free time, an admin area for the workshop." },
-    "proiavka": { "name": "Proiavka", "text": "A photo studio built like a darkroom. On a computer the pictures hang in red light and develop where the lamp shines. On a phone everything is bright.", "made": "Choice of shoots, booking a free hour, a booking page, an admin area for the studio." }
+    "proiavka": { "name": "Proiavka", "text": "A photo studio built like a darkroom. On a computer the pictures hang in red light and develop where the lamp shines. On a phone everything is bright.", "made": "Choice of shoots, booking a free hour, a booking page, an admin area for the studio." },
+    "dotyk": { "name": "Three Touches", "text": "A volleyball club. You can keep the ball up on the first screen, then it flies through the dig, the set and the spike.", "made": "Timetable, choosing a spot on the court, booking and cancelling by link, an admin area for the club." }
   },
   "write": {
     "title": "Try your name on. Type it in the form and pick the mood that suits you.",

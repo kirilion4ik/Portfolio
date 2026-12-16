@@ -1,6 +1,6 @@
 import schema from './schema.sql'
 
-const STYLES = ['polumysok', 'plai', 'makiv', 'glianets', 'proiavka']
+const STYLES = ['polumysok', 'plai', 'makiv', 'glianets', 'proiavka', 'dotyk']
 const STATUSES = ['new', 'talking', 'closed']
 
 class HttpError extends Error {

@@ -8,13 +8,14 @@ const root = ref(null)
 const video = ref(null)
 let ctx, eye, tilt
 
-// The name arrives the way its site moves: a plate spins, fog clears, a flower opens, a cloth wipes, a print develops.
+// The name arrives the way its site moves: a plate spins, fog clears, a flower opens, a cloth wipes, a print develops, a ball bounces.
 const ENTER = {
   polumysok: (q) => gsap.from(q('.name i'), { rotation: -200, scale: 0, duration: 1.1, stagger: 0.06, ease: 'back.out(1.5)' }),
   plai: (q) => gsap.from(q('.name i'), { filter: 'blur(26px)', opacity: 0, x: 70, duration: 2, stagger: 0.12, ease: 'power2.out' }),
   makiv: (q) => gsap.from(q('.name i'), { scaleY: 0, scaleX: 0.5, transformOrigin: '50% 90%', duration: 1.5, stagger: 0.06, ease: 'elastic.out(1, 0.55)' }),
   glianets: (q) => gsap.fromTo(q('.name span'), { clipPath: 'inset(-10% 100% -10% 0)' }, { clipPath: 'inset(-10% -5% -10% 0)', duration: 1.3, ease: 'power3.inOut' }),
-  proiavka: (q) => gsap.fromTo(q('.name i'), { opacity: 0, fontVariationSettings: "'wght' 900" }, { opacity: 1, fontVariationSettings: "'wght' 300", duration: 1.8, stagger: { each: 0.09, from: 'random' }, ease: 'power2.inOut' })
+  proiavka: (q) => gsap.fromTo(q('.name i'), { opacity: 0, fontVariationSettings: "'wght' 900" }, { opacity: 1, fontVariationSettings: "'wght' 300", duration: 1.8, stagger: { each: 0.09, from: 'random' }, ease: 'power2.inOut' }),
+  dotyk: (q) => gsap.from(q('.name i'), { y: '-70svh', rotation: () => gsap.utils.random(-60, 60), duration: 1.5, stagger: 0.07, ease: 'bounce.out' })
 }
 function look(e) {
   if (!tilt || e.pointerType === 'touch') return
@@ -86,5 +87,5 @@ video { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; }
   .phone { width: 35%; right: 4%; bottom: -58%; border-width: 3px; border-radius: 12px; }
   .tell { grid-row: 3; gap: 0.9rem; }
 }
-@media (max-width: 860px) and (max-height: 720px) { .phone { width: 27%; bottom: -24%; } }
+@media (max-width: 860px) and (max-height: 720px) { .phone { width: 27%; bottom: -8%; } }
 </style>

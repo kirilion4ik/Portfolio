@@ -3,11 +3,11 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { calm, gsap, locale, readInk, t } from '../app.js'
 import { WORKS, face, paint } from '../works.js'
 
-// One sentence, five typefaces: every part belongs to a work and repaints the page in its colours.
+// One sentence, six typefaces: every part belongs to a work and repaints the page in its colours.
 const on = ref(-1)
 const root = ref(null)
 const deck = ref(null)
-const lines = [[0, 1], [2, 3], [4]]
+const lines = [[0, 1], [2, 3], [4, 5]]
 let timer, ctx, held = false
 const next = () => { if (!held && !document.hidden) on.value = (on.value + 1) % WORKS.length }
 function hold(i) { held = true; on.value = i }
