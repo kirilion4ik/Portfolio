@@ -13,18 +13,22 @@ npm test
 - `src/works.js`: the works and their order. The comment at the top lists what a new one needs
 - `src/locales`: all texts, Ukrainian and English
 - `public/works`: clips and screenshots recorded from the demos
-- `public/og.jpg`: the cover for shared links, 1200×630. The meta tags in `index.html` are in Ukrainian for both languages
-- Animation is on from the first visit; the switch in the footer or `?motion=off` turns it off
+- `public/works/<id>-m.webp`, `<id>-use.webp`: 4:3 covers for phones, shot from the demos
+- `public/og-uk.jpg`, `og-en.jpg`: covers for shared links, 1200×630
+- Motion follows the system setting; the visitor can switch it on the first screen or in the footer (`?motion=on` and `?motion=off` work too).
 
 ## The copy next to the live site
 
 Live: `kirilion`, the copy: `kirilion-new`. Every demo has a copy under the same name with `-new`.
 
 ```
-npx vite build                   # for the copy of this site set VITE_COPY=-new first
-npx wrangler deploy --env new
-node tools/readable.mjs dist https://kirilion-new.kirilion4ik0608.workers.dev
+npx vite build                        # for the copy set VITE_COPY=-new first
+node tools/pages.mjs portfolio -new    # without -new for the live site
 npx wrangler deploy --env new
 ```
 
-`tools/readable.mjs` puts the text of the pages into the HTML for readers that run no scripts, such as ChatGPT. It needs Chrome and works on the demos too.
+`tools/pages.mjs <site>` saves the pages of any of the seven sites (`tools/sites.mjs` lists them) as HTML in both languages, with the sitemap and 404 pages. It needs Chrome.
+
+## Browser checks
+
+Build the seven sites and save their pages, then `npm run e2e`. Every site runs on a local Worker with an empty database; orders and bookings are answered by the test and never leave it.
