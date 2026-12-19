@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import uk from './locales/uk.json'
 import en from './locales/en.json'
 
+export const TELEGRAM = 'https://t.me/Kirilion4ik'
+
 gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ ignoreMobileResize: true })
 export { gsap, ScrollTrigger }

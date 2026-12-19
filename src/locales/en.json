@@ -26,24 +26,12 @@
     "dotyk": { "name": "Three Touches", "text": "A volleyball club. You can keep the ball up on the first screen, then it flies through the dig, the set and the spike.", "made": "Timetable, choosing a spot on the court, booking and cancelling by link, an admin area for the club." }
   },
   "write": {
-    "title": "Try your name on. Type it in the form and pick the mood that suits you.",
+    "title": "Try your name on and pick the mood that feels closer.",
     "sample": "Your name",
     "style": "In the style of",
     "business": "Name of your business",
-    "name": "Your name",
-    "contact": "Phone, email or Telegram",
-    "message": "What should the website do",
-    "agree": "I agree to the use of these details so that I get an answer",
-    "send": "Send",
-    "sending": "Sending…",
-    "done": "Got it, thank you",
-    "doneText": "I will answer to the contact you left."
-  },
-  "fields": {
-    "business": "Give a name, even a working one",
-    "name": "Tell me your name",
-    "contact": "A phone number, an email or a Telegram @name, please",
-    "agree": "I cannot save your request without this"
+    "text": "Message me on Telegram: what you do and what the site should do.",
+    "telegram": "Message me on Telegram"
   },
   "foot": { "note": "The businesses in these works are made up, the websites are real: they were built to show how I work." },
   "lost": { "text": "There is no such page.", "home": "To the works" },
