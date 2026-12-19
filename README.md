@@ -1,19 +1,17 @@
 # Kirilion, portfolio
 
-Five live websites shown in their own colours, typefaces and motion, and a request form with an inbox.
+Six interactive demos for made-up businesses, shown in their own colours, typefaces and motion. The only way to get in touch is a link to Telegram (`TELEGRAM` in `src/app.js`).
 
-Vue 3, Vue Router, GSAP, Vite · Cloudflare Worker + D1.
+Vue 3, Vue Router, GSAP, Vite · static files on Cloudflare.
 
 ```
 npm install
-cp .dev.vars.example .dev.vars
-npm run dev:api   # http://localhost:8793
-npm run dev:web   # http://localhost:5186
+npm run dev     # http://localhost:5186
 npm test
 ```
 
-- `src/works.js`: the works. The comment at the top lists what a new one needs
-- `public/works`: clips and screenshots recorded from the live sites
-- `worker/`: API and the database schema, created on the first request
-- Telegram: create a bot with @BotFather, run `npx wrangler secret put TELEGRAM_TOKEN` and paste its token, then follow the steps in the inbox
-- Inbox: `/uk/admin`, password in the `ADMIN_PASSWORD` secret
+- `src/works.js`: the works and their order. The comment at the top lists what a new one needs
+- `src/locales`: all texts, Ukrainian and English
+- `public/works`: clips and screenshots recorded from the demos
+- `public/og.jpg`: the cover for shared links, 1200×630. The meta tags in `index.html` are in Ukrainian for both languages
+- Animation is on from the first visit; the switch in the footer or `?motion=off` turns it off

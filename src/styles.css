@@ -28,14 +28,7 @@ main { min-height: 100svh; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0.5rem 1.7rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; transition: background-color 0.35s, color 0.35s; }
 .btn:hover, .btn--quiet { background: transparent; color: var(--ink); }
 .btn--quiet:hover { background: var(--ink); color: var(--bg); }
-.btn:disabled { opacity: 0.6; cursor: default; }
 .link { min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.3em; }
-.field { display: grid; gap: 0.35rem; align-content: start; font-weight: 600; }
-.input { width: 100%; min-height: 54px; padding: 0.65rem 0.9rem; border: 2px solid #15171c; border-radius: 6px; background: #fff; color: #15171c; font-weight: 420; }
-.input[aria-invalid='true'] { border-color: #a3120a; }
-.error { color: #a3120a; font-weight: 620; }
-.check { display: grid; grid-template-columns: 24px 1fr; gap: 0.8rem; align-items: start; cursor: pointer; }
-.check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: #15171c; }
 
 /* The next page opens as a window over the old one. */
 ::view-transition-old(root) { animation: 0.8s linear both hold; }

@@ -1,10 +1,11 @@
 <script setup>
 import { nextTick, onMounted } from 'vue'
 import { readInk, t } from '../app.js'
-import { WORKS } from '../works.js'
+import { SHOWN } from '../works.js'
 import Hero from '../components/Hero.vue'
 import Work from '../components/Work.vue'
-import Write from '../components/Write.vue'
+import Grid from '../components/Grid.vue'
+import Talk from '../components/Talk.vue'
 
 onMounted(() => nextTick(readInk))
 </script>
@@ -12,8 +13,8 @@ onMounted(() => nextTick(readInk))
 <template>
   <Hero />
   <div id="works">
-    <h2 class="hidden">{{ t('nav.works') }}</h2>
-    <Work v-for="(w, i) in WORKS" :key="w.id" :work="w" :first="!i" />
+    <Grid />
+    <Work v-for="(w, i) in SHOWN" :key="w.id" :work="w" :first="!i" />
   </div>
-  <Write />
+  <Talk />
 </template>

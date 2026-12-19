@@ -1,5 +1,5 @@
 // Every work brings its own colours, typeface and way to move. `size` evens out how large the faces look.
-// To add a work: an object here, texts in locales under works.<id>, files in public/works, its id in STYLES in worker/index.js.
+// To add a work: an object here, texts in locales under works.<id>, files in public/works.
 const live = (host) => `https://${host}.kirilion4ik0608.workers.dev`
 
 export const WORKS = [
@@ -10,6 +10,7 @@ export const WORKS = [
   { id: 'proiavka', url: live('proiavka-photo'), bg: '#f5322d', ink: '#170a0b', font: "'Geologica Variable'", weight: 300, size: 0.98 },
   { id: 'dotyk', url: live('dotyk-volley'), bg: '#ff7a1a', ink: '#06251f', font: "'Unbounded Variable'", weight: 800, size: 0.74 }
 ]
-export const work = (id) => WORKS.find((w) => w.id === id)
+// The order of the grid and the cases. The order above belongs to the words of the headline.
+export const SHOWN = ['glianets', 'plai', 'polumysok', 'makiv', 'proiavka', 'dotyk'].map((id) => WORKS.find((w) => w.id === id))
 export const face = (w) => ({ fontFamily: `${w.font}, 'Commissioner Variable', sans-serif`, fontWeight: w.weight, textTransform: w.caps ? 'uppercase' : 'none', '--size': w.size })
 export const paint = (w) => ({ '--bg': w.bg, '--ink': w.ink })

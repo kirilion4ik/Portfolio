@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import uk from './locales/uk.json'
@@ -17,25 +17,10 @@ export function t(key, vars = {}) {
   const s = key.split('.').reduce((o, k) => o?.[k], texts[locale.value])
   return typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (_, k) => vars[k]) : s ?? key
 }
-const tag = computed(() => (locale.value === 'uk' ? 'uk-UA' : 'en-GB'))
-// dates are plain YYYY-MM-DD strings
-export const day = (date, options = { day: 'numeric', month: 'long' }) =>
-  new Intl.DateTimeFormat(tag.value, { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00Z`))
 
+// ---------- the only way to get in touch
 
-// ---------- api
-
-export async function api(path, { method = 'GET', body } = {}) {
-  let res
-  let data = null
-  try {
-    res = await fetch(`/api${path}`, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify(body) })
-    data = await res.json()
-  } catch {}
-  if (!res?.ok || !data) throw Object.assign(new Error(data?.error || 'network'), { status: res?.status, fields: data?.fields })
-  return data
-}
-export const errorText = (e) => t(`errors.${uk.errors[e.message] ? e.message : 'server_error'}`)
+export const TELEGRAM = 'https://t.me/Kirilion4ik'
 
 // ---------- motion: always on at first, by the owner's choice; the switch in the footer (or a ?motion=off link) turns it off
 

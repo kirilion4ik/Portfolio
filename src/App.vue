@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
-import { LOCALES, ScrollTrigger, calm, locale, readInk, setMotion, t, top } from './app.js'
+import { LOCALES, ScrollTrigger, TELEGRAM, calm, locale, readInk, setMotion, t, top } from './app.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -26,9 +26,9 @@ onBeforeUnmount(() => {
 <template>
   <header class="bar" :style="{ color: top }">
     <RouterLink class="brand" :to="{ name: 'home', params }">{{ t('brand') }}</RouterLink>
-    <nav v-if="route.name !== 'admin'" :aria-label="t('nav.menu')">
+    <nav :aria-label="t('nav.menu')">
       <RouterLink class="works" :to="{ name: 'home', params, hash: '#works' }">{{ t('nav.works') }}</RouterLink>
-      <RouterLink :to="{ name: 'home', params, hash: '#write' }">{{ t('nav.write') }}</RouterLink>
+      <a :href="TELEGRAM" target="_blank" rel="noopener">{{ t('nav.write') }}</a>
     </nav>
     <div class="langs" role="group" :aria-label="t('nav.language')">
       <button v-for="l in LOCALES" :key="l" type="button" :lang="l" :aria-pressed="l === locale" @click="switchTo(l)">{{ l === 'uk' ? 'Укр' : 'Eng' }}</button>

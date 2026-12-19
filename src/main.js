@@ -12,7 +12,6 @@ import './styles.css'
 
 const children = [
   { path: '', name: 'home', component: () => import('./views/HomeView.vue') },
-  { path: 'admin', name: 'admin', component: () => import('./views/AdminView.vue'), meta: { hidden: true } },
   { path: ':rest(.*)*', name: 'lost', component: () => import('./views/LostView.vue'), meta: { hidden: true } }
 ]
 const first = () => localStorage.getItem('portfolio_locale') || (/^(uk|ru)/.test(navigator.language) ? 'uk' : 'en')
