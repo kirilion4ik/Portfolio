@@ -1,6 +1,7 @@
 // Every work brings its own colours, typeface and way to move. `size` evens out how large the faces look.
 // To add a work: an object here, texts in locales under works.<id>, files in public/works.
-const live = (host) => `https://${host}.kirilion4ik0608.workers.dev`
+// VITE_COPY=-new builds the copy that links to the copies of the demos
+const live = (host) => `https://${host}${import.meta.env?.VITE_COPY ?? ''}.kirilion4ik0608.workers.dev`
 
 export const WORKS = [
   { id: 'polumysok', url: live('restaurant'), bg: '#eeb033', ink: '#2b1512', font: "'Dela Gothic One'", weight: 400, size: 0.84 },

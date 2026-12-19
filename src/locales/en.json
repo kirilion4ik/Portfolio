@@ -49,7 +49,7 @@
     "glianets": {
       "name": "Glianets",
       "text": "Car detailing. The car on the first screen is dirty, and you can wash it with a mouse or a finger.",
-      "made": "Price by car class, booking a free time, an admin area for the workshop.",
+      "made": "Price by car class, booking a free day, an admin area for the workshop.",
       "kind": "Car detailing",
       "try": "Wash the car, work out the price and pick a day."
     },
