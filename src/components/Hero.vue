@@ -72,8 +72,17 @@ h1 { display: grid; font-size: calc(var(--w) * min(10.8vw, 16svh)); letter-spaci
 .deck img.on { z-index: 1; clip-path: inset(0 0 0 0 round 10px); transition: clip-path 0.9s var(--ease); }
 @media (max-width: 860px) {
   h1 { font-size: calc(var(--w) * min(12.4vw, 12svh)); }
-  .low { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 1.4rem; }
+  .low { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 1.6rem; align-content: space-between; padding-top: 1.2rem; }
   .scene { height: auto; margin: 0; }
   .low > div:first-child { padding: 0; }
+  .deck { aspect-ratio: auto; height: clamp(13.6rem, 42svh, 24rem); }
+  .deck img { object-position: 0 0; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  h1 { font-size: calc(var(--w) * min(10.8vw, 11svh)); }
+  .low { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; gap: 2rem; align-content: start; padding-top: 0.6rem; font-size: 0.95rem; }
+  .low > div:first-child { gap: 0.7rem; padding-bottom: 1rem; }
+  .deck { height: auto; aspect-ratio: 1.6; }
+  .scene { height: 0; }
 }
 </style>

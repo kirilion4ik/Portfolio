@@ -88,4 +88,12 @@ video { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; }
   .tell { grid-row: 3; gap: 0.9rem; }
 }
 @media (max-width: 860px) and (max-height: 720px) { .phone { width: 27%; bottom: -8%; } }
+/* A phone on its side: words on the left, pictures on the right */
+@media (max-height: 560px) and (orientation: landscape) {
+  .stage { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0.8rem 2rem; padding-bottom: 1.2rem; }
+  .name { height: 14svh; font-size: 14svh; }
+  .show { grid-column: 2; grid-row: 2; justify-self: end; width: min(100%, calc((83svh - var(--bar) - 3rem) * 1.6)); }
+  .phone { right: 3%; bottom: -3%; width: 19%; }
+  .tell { grid-row: 2; gap: 0.5rem; font-size: 0.92rem; }
+}
 </style>

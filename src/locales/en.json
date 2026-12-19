@@ -26,10 +26,7 @@
     "dotyk": { "name": "Three Touches", "text": "A volleyball club. You can keep the ball up on the first screen, then it flies through the dig, the set and the spike.", "made": "Timetable, choosing a spot on the court, booking and cancelling by link, an admin area for the club." }
   },
   "write": {
-    "title": "Try your name on and pick the mood that feels closer.",
-    "sample": "Your name",
-    "style": "In the style of",
-    "business": "Name of your business",
+    "title": "Let’s talk about your site",
     "text": "Message me on Telegram: what you do and what the site should do.",
     "telegram": "Message me on Telegram"
   },
