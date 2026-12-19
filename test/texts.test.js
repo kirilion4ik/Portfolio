@@ -11,7 +11,7 @@ test('both languages have the same texts', () => assert.deepEqual(keys(uk), keys
 test('every work is in the grid and has its texts and files', () => {
   assert.equal(SHOWN.filter(Boolean).length, WORKS.length)
   for (const { id } of WORKS) {
-    for (const k of ['name', 'kind', 'try', 'text', 'made']) assert.ok(uk.works[id][k], `${id}.${k}`)
-    for (const f of ['.webp', '.mp4', '-phone.webp']) assert.ok(existsSync(new URL(`../public/works/${id}${f}`, import.meta.url)), id + f)
+    for (const k of ['name', 'kind', 'task', 'try', 'made']) assert.ok(uk.works[id][k], `${id}.${k}`)
+    for (const f of ['.webp', '.mp4', '-phone.webp', '-m.webp', '-use.webp']) assert.ok(existsSync(new URL(`../public/works/${id}${f}`, import.meta.url)), id + f)
   }
 })

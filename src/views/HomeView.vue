@@ -12,7 +12,7 @@ onMounted(() => nextTick(readInk))
 
 <template>
   <Hero />
-  <div id="works">
+  <div>
     <Grid />
     <Work v-for="(w, i) in SHOWN" :key="w.id" :work="w" :first="!i" />
   </div>

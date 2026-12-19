@@ -1,5 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import { ScrollTrigger, calm, gsap, locale, t } from '../app.js'
 import { SHOWN, face, paint } from '../works.js'
 
@@ -13,24 +14,23 @@ onMounted(() => {
   }, root.value)
 })
 onBeforeUnmount(() => ctx?.revert())
-const open = (id) => document.getElementById(id).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+const to = (id) => ({ name: 'home', params: { locale: locale.value }, hash: `#${id}` })
 </script>
 
 <template>
-  <section ref="root" class="grid" data-ink="#15171c">
+  <section id="works" ref="root" class="grid" data-ink="#15171c">
     <div class="head">
       <h2>{{ t('nav.works') }}</h2>
       <p class="lead">{{ t('grid.text') }}</p>
     </div>
     <ul>
       <li v-for="w in SHOWN" :key="w.id" :style="paint(w)">
-        <a class="shot" :href="`#${w.id}`" tabindex="-1" aria-hidden="true" @click.prevent="open(w.id)"><img :src="`/works/${w.id}.webp`" alt="" width="1120" height="700" loading="lazy" /></a>
+        <RouterLink class="shot" :to="to(w.id)" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 860px)" :srcset="`/works/${w.id}-m.webp`" width="780" height="584" /><img :src="`/works/${w.id}.webp`" alt="" width="1120" height="700" loading="lazy" /></picture></RouterLink>
         <div class="about">
           <h3 :style="face(w)">{{ t(`works.${w.id}.name`) }}</h3>
           <p class="kind">{{ t(`works.${w.id}.kind`) }}</p>
-          <p class="try">{{ t(`works.${w.id}.try`) }}</p>
           <div class="go">
-            <a :href="`#${w.id}`" @click.prevent="open(w.id)">{{ t('works.case') }}<span class="hidden">: {{ t(`works.${w.id}.name`) }}</span></a>
+            <RouterLink :to="to(w.id)">{{ t('works.case') }}<span class="hidden">: {{ t(`works.${w.id}.name`) }}</span></RouterLink>
             <a :href="`${w.url}/${locale}`" target="_blank" rel="noopener">{{ t('works.open') }}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h7v7M10 2 2 10" /></svg><span class="hidden">: {{ t(`works.${w.id}.name`) }}</span></a>
           </div>
         </div>
@@ -47,17 +47,19 @@ li { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radiu
 .shot { overflow: hidden; }
 .shot img { width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; transition: scale 0.9s var(--ease); }
 li:hover .shot img { scale: 1.05; }
-.about { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; align-items: baseline; gap: 0.35rem 1rem; padding: 1rem 1.2rem 0.6rem; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.35rem 1rem; padding: 1rem 1.2rem 0.6rem; }
 h3 { margin: 0; font-size: calc(1.75rem * var(--size)); line-height: calc(1.9rem / 1); letter-spacing: -0.02em; white-space: nowrap; }
 .kind { font-weight: 600; text-align: right; }
-.try { grid-column: 1 / -1; line-height: 1.4; }
 .go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.4rem; }
 .go a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; font-weight: 620; }
 .go a:hover { text-decoration-thickness: 2.5px; }
 svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
 @media (max-width: 1000px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .shot img { aspect-ratio: 4 / 3; } }
 @media (max-width: 640px) {
-  ul { grid-template-columns: minmax(0, 1fr); }
-  .shot img { aspect-ratio: 2.3; }
+  .about { grid-template-columns: minmax(0, 1fr); padding: 0.7rem 0.8rem 0.2rem; }
+  h3 { font-size: calc(1.3rem * var(--size)); line-height: 1.5rem; }
+  .kind { text-align: left; font-size: 0.95rem; }
+  .go { flex-direction: column; font-size: 0.95rem; }
 }
 </style>

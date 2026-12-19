@@ -3,11 +3,22 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { TELEGRAM, calm, gsap, locale, t } from '../app.js'
 
 const root = ref(null)
+const nick = `@${TELEGRAM.split('/').at(-1)}`
+const copied = ref(false)
+async function copy() {
+  try {
+    await navigator.clipboard.writeText(nick)
+    copied.value = true
+    setTimeout(() => (copied.value = false), 2500)
+  } catch {
+    getSelection().selectAllChildren(root.value.querySelector('.nick'))
+  }
+}
 let ctx
 onMounted(() => {
   if (calm) return
   ctx = gsap.context((self) => {
-    gsap.from(self.selector('h2 b'), { yPercent: 115, duration: 1.1, stagger: 0.09, ease: 'expo.out', scrollTrigger: { trigger: root.value, start: 'top 60%', once: true } })
+    gsap.from(self.selector('h2 b'), { yPercent: 22, duration: 1.1, stagger: 0.09, ease: 'expo.out', scrollTrigger: { trigger: root.value, start: 'top 60%', once: true } })
   }, root.value)
 })
 onBeforeUnmount(() => ctx?.revert())
@@ -18,7 +29,10 @@ onBeforeUnmount(() => ctx?.revert())
     <h2 :aria-label="t('talk.title')"><span v-for="w in t('talk.title').split(' ')" :key="w + locale" aria-hidden="true"><b>{{ w }}</b></span></h2>
     <div>
       <p class="lead">{{ t('talk.text') }}</p>
-      <a class="btn" :href="TELEGRAM" target="_blank" rel="noopener">{{ t('telegram') }}</a>
+      <div class="reach">
+        <a class="btn" :href="TELEGRAM" target="_blank" rel="noopener">{{ t('telegram') }}</a>
+        <p><span class="nick">{{ nick }}</span> <button class="link" type="button" @click="copy">{{ t('talk.copy') }}</button> <span role="status">{{ copied ? t('talk.copied') : '' }}</span></p>
+      </div>
     </div>
   </section>
 </template>
@@ -30,4 +44,6 @@ h2 span { display: block; overflow: clip; overflow-clip-margin: 0.04em; padding-
 h2 b { display: block; font-weight: inherit; }
 div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 3rem; }
 .lead { max-width: 34ch; }
+.reach { display: grid; justify-content: start; justify-items: start; gap: 0.6rem; }
+.nick { font-size: 1.3rem; font-weight: 650; user-select: all; }
 </style>

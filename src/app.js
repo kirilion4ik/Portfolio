@@ -13,25 +13,28 @@ export { gsap, ScrollTrigger }
 const texts = { uk, en }
 export const LOCALES = ['uk', 'en']
 export const locale = ref('uk')
-export function t(key, vars = {}) {
+export function t(key, vars = {}, other = key) {
   const s = key.split('.').reduce((o, k) => o?.[k], texts[locale.value])
-  return typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (_, k) => vars[k]) : s ?? key
+  return typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (_, k) => vars[k]) : s ?? other
 }
 
 // ---------- the only way to get in touch
 
 export const TELEGRAM = 'https://t.me/Kirilion4ik'
 
-// ---------- motion: always on at first, by the owner's choice; the switch in the footer (or a ?motion=off link) turns it off
+// ---------- motion: the system setting decides until the visitor uses the switch. index.html reads both before the first paint.
 
 const KEY = 'portfolio_motion'
 const asked = new URLSearchParams(location.search).get('motion')
 if (asked === 'on' || asked === 'off') localStorage.setItem(KEY, asked)
-export const calm = localStorage.getItem(KEY) === 'off'
-document.documentElement.classList.toggle('calm', calm)
+export const calm = document.documentElement.classList.contains('calm')
+export const hushed = calm && !localStorage.getItem(KEY) // off only because of the system
 export function setMotion(on) {
   localStorage.setItem(KEY, on ? 'on' : 'off')
-  location.href = location.pathname
+  const url = new URL(location.href)
+  url.searchParams.delete('motion')
+  history.replaceState(history.state, '', url)
+  location.reload()
 }
 
 // ---------- the header takes the text colour of whatever section lies under it
